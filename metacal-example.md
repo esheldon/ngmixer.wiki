@@ -23,7 +23,23 @@ Note the `run` field matches the name of the file.
 
 Here is a full worked example
 ```yaml
+# run name
+run: 'y1-014' # put your run name here (i.e., 'y1-mcal-001')
 
+# versions
+meds_version: 'tb-y1a1-v01d'
+nbrs_version: '001'
+obj_flags_version: '001'
+
+# job setup
+num_fofs_per_chunk: 100
+output_dir: '.'
+
+# what to do
+bands: ['g','r','i','z']
+
+# how to assemble results
+concat_type: 'concat-des'
 ```
 
 
