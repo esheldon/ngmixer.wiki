@@ -45,3 +45,6 @@ concat_type: 'concat-des'
 
 ## Build `ngmix` Config
 
+* Set the `NGMIX_CONFIG_DIR`. Then the name depends on the run above.  location is `NGMIX_CONFIG_DIR/ngmix_config/ngmix-${run}.yaml`
+* There can be a `ngmix_config` entry in the run config, pointing to the file.
+* lastly looks for `ngmix-${run}.yaml` in the CWD
