@@ -185,3 +185,33 @@ checkpoints: [0,5,10,15,20,25,
               600,700,
               800,900,1000,1200,1400,1600,1800,2000]
 ```
+
+## Run the `megamixer`
+
+This script is useful
+```bash
+#!/bin/bash
+
+seed=<put your seed here>
+megamixit \
+    --clobber \
+    --system=slac \
+    --queue=medium \
+    --extra-cmds=extra_cmds.txt \
+    --seed=${seed} \
+    ${1} \
+    y1-mcal-001 \
+    y1a1
+```
+
+The commands are 
+```bash
+
+./megamix.sh setup # write all scripts and config files
+./megamix.sh run   # submit/run jobs if megamixer can
+./megamix.sh collate # collate outputs into single tile outputs
+./megamix.sh link  # build symlinks to {run}/output
+
+# optional cmds
+./megamix.sh archive # archive the run
+```
