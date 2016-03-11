@@ -4,7 +4,7 @@
 
 See `megamixer.py` there is logic to deal with this. In order of preference
 
-* `NGMIX_OUTPUT_DIR` environment variable
+* `NGMIXER_OUTPUT_DIR` environment variable
 * `output_dir` in the run config (below)
 * `cwd`
 
