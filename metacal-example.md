@@ -30,6 +30,10 @@ run: 'y1-014' # put your run name here (i.e., 'y1-mcal-001')
 meds_version: 'tb-y1a1-v01d'
 nbrs_version: '001'
 obj_flags_version: '001'
+mof_run: 'y1-018' # optional key to indicate that fits from 
+                  # MOF run y1-018 should be used to subtract nbrs
+                  # needs file under to exist and be from a MOF run 
+                  #    DESDATA/EXTRA/meds/mof_data/{mof_run}/{coadd_run}/{mof_data_file}
 
 # job setup
 num_fofs_per_chunk: 100
@@ -75,8 +79,6 @@ fitter_type: "metacal-ngmix-boot"
 # use the modeled nbrs to subtract them from the stamp?
 model_nbrs: True
 model_nbrs_method: 'subtract' # always 'subtract'
-mof_run: 'y1-014' # run for MOF to use to model nbrs
-                  # under DESDATA/EXTRA/meds/mof_data/{mof_run}/{coadd_run}/{mof_data_file}
 
 # old gmix_meds options
 fit_me_galaxy: True
