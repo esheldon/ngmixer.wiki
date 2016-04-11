@@ -33,7 +33,8 @@ obj_flags_version: '001'
 mof_run: 'y1-018' # optional key to indicate that fits from 
                   # MOF run y1-018 should be used to subtract nbrs
                   # needs file under to exist and be from a MOF run 
-                  #    DESDATA/EXTRA/meds/mof_data/{mof_run}/{coadd_run}/{mof_data_file}
+                  # DESDATA/EXTRA/meds/{meds_version}/mof_data/{mof_run}
+                  #   /{coadd_run}/{coadd_tile}-meds-{meds_version}-mof-{mof_version}.fits
 
 # job setup
 num_fofs_per_chunk: 100
