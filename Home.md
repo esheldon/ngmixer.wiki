@@ -5,5 +5,8 @@
 ## Multi-object Fitting
 A worked [[mof example]].
 
+## Using the MOF Results
+Some examples related to [[using the mof results]].
+
 ## Meta-calibration
 A worked [[metacal example]].
