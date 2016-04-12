@@ -31,7 +31,7 @@ Here `mfile` is the MEDS file opened via `meds.MEDS('path/to/file')`, `mindex` i
 If you use the `DESRenderNGmixNbrs` class, you will not need to worry about getting the segmap yourself.
 
 ## Using `ngmixer` to Subtract Nbrs for other `ngmixer` Runs
-Finally, you feed MOF outputs from one run of `ngmixer` into another run (i.e., a run for metacal) and have 
+Finally, you can feed MOF outputs from one run of `ngmixer` into another run (i.e., a run for metacal) and have 
 the code subtract the nbrs on-the-fly. Once a MOF run has been installed under DESDATA, this is very straight forward. You simply add the following key to the `run config` file
 
 ```yaml
