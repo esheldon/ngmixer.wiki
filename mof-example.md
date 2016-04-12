@@ -63,7 +63,7 @@ concat_type: 'concat-des'     # specifies how to collate the results and build
                               #  DES output fields
 ```
 
-The `run config` file is named `run-{run}.yaml`. Put this in the same venv as above.
+The `run config` file is named `run-{run}.yaml`. Put this in the same venv as above. By default, if you set the `run` field in the `run config` to `y1-018` the code expects an `ngmix config` called `ngmix-y1-014.yaml`. You can set this by hand by setting the `ngmix_config` field in the `run config`.
 
 ##### Build the `ngmix config`
 The `ngmix config` controls how `ngmix` itself runs. Much of the options in this file are passed through into `ngmix` itself and subject to change. 
