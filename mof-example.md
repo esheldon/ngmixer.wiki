@@ -330,8 +330,10 @@ The files describing the FoFs only need to be built once per MEDS file. So in ma
 already exist and this step can be skipped. 
 
 To build the nbrs files (after activating the venv):
+
 1. execute `./megamix.sh setup-nbrs`
 2. execute `./megamix.sh run-nbrs`
+
 These two commands will setup the jobs for the nbrs and submit them to the queue at SLAC. 
 The runtime for these jobs varies from ~5 to ~30 minutes and one is submitted per tile. 
 
@@ -339,6 +341,7 @@ The runtime for these jobs varies from ~5 to ~30 minutes and one is submitted pe
 Once the nbrs files describing the FoFs are built, the actual MOF code can be run. 
 
 To run the MOF code, do the following (after activating the venv)
+
 1. execute `./megamix.sh setup` - this will setup the jobs for each tile in the tile list `tiles.txt`
 2. execute `./meagmix.sh run` - this submits the jobs to the queue at SLAC
 
