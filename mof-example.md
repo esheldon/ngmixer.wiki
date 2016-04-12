@@ -313,7 +313,8 @@ megamixit \
     run-{run}.yaml \
     tiles.txt
 ```
-See the `megamixit` command for what these options do. 
+See the `megamixit` command for what these options do. Put this script in a file called `megamix.sh` in the 
+venv above.
 
 * NOTE: NEVER BLIND THE MOF OUTPUTS! THIS WILL MESS UP THE SUBTRACTION OF THE NBRS LATER. 
 Thus always keep the `--noblind` option on. The blinding in `ngmixer` right now is just 
@@ -322,4 +323,43 @@ that from SV. This will need to be changed to be done for Y1.
 * Always specify a unique seed for each MOF run. The seed given above will be used to set seeds for each chunk of the MOF run. Thus every run of the code is exactly reproducible. 
 
 ### Running the Code
-As described above, the code is run in two steps. 
+As described above, the code is run in two broad steps. Each of these steps is complete by executing a series of commands with the `megamixit` script. 
+
+##### Building the Nbrs Files
+The files describing the FoFs only need to be built once per MEDS file. So in many cases, these files will 
+already exist and this step can be skipped. 
+
+To build the nbrs files (after activating the venv):
+1. execute `./megamix.sh setup-nbrs`
+2. execute `./megamix.sh run-nbrs`
+These two commands will setup the jobs for the nbrs and submit them to the queue at SLAC. 
+The runtime for these jobs varies from ~5 to ~30 minutes and one is submitted per tile. 
+
+##### Run the MOF Code
+Once the nbrs files describing the FoFs are built, the actual MOF code can be run. 
+
+To run the MOF code, do the following (after activating the venv)
+1. execute `./megamix.sh setup` - this will setup the jobs for each tile in the tile list `tiles.txt`
+2. execute `./meagmix.sh run` - this submits the jobs to the queue at SLAC
+
+Some jobs will take too long to complete in the medium queue. These jobs have really big FoFs in them. 
+The code checkpoints automatically. Thus once all jobs submitted after typing `./megamix.sh run` have 
+completed, you can type `./megamix.sh run` again and the code will only resubmit jobs that have not 
+completed. You can change the queue option in the `megamix.sh` script above to `long` to run the 
+really big FoFs. 
+
+As the code completes, you should verify the outputs. Run `./megamix.sh verify` to have to code 
+check all of the outputs. This will take a while, so have this script put its output into a file 
+and then grep the file for "error". If you get nothing, things are good. Otherwise, investigate the 
+failures!
+
+Once all of the jobs have completed, you need to collate and link the outputs. The collate step 
+gathers the results from each chunk and puts them into a flat file per tile. The link step makes 
+symlinks to all of the flat files in a nice spot. To do this, type `./megamix.sh collate-link`. 
+
+Finally, once this last step is done, you can install the outputs so that other people can use them. 
+This can be done via `./megamix.sh install-mof`. This command writes the MOF outputs into DESDATA for 
+use later. They are stored at 
+```
+${DESDATA}/meds/{meds version}/mof-data/{run}/{coadd run}/{coadd tile}-{meds version}-mof-{run}.fits
+```
