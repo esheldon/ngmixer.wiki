@@ -1,0 +1,39 @@
+# Using the MOF Results
+This page contains examples of different ways to use the MOF results. 
+
+In general, you will need to have access to the ngmix flat output files in order to use the MOF results. These should be installed to the following location under `DESDATA`
+
+```
+${DESDATA}/meds/{meds version}/mof-data/{run}/{coadd run}/{coadd tile}-{meds version}-mof-{run}.fits
+```
+
+These files contain two important FITS extensions. The first extension, called 'model_fits', contains the 
+output model parameters for each object along with a series of flags and other bits of ngmix metadata computed 
+for each object. The second extension, called 'nbrs_data', contains the Jacobian and PSF model parameters for the nbrs for each epoch for each band for each object. This data is needed to actually render the models in the 'model_fits' extension.
+
+## Building New MEDS Files with Nbrs Subtracted
+A script, `ngmixer-meds-mof-nbrs-correct` has been provided to build a clone of a given MEDS file, but with all of the nbr images subtracted from the file. See the help menu of the script for instructions on running it. The new MEDS file is installed to the same path as the old one, but with `-mof-{run}` appended to the name (i.e., `DES0347-5540-r-meds-tb-y1a1-v01c.fits.fz` becomes `DES0347-5540-r-meds-tb-y1a1-v01c-mof-{run}.fits.fz`) where `{run}` is the ngmix run (e.g., `y1-018`)
+
+## Subtracting Nbrs On-the-fly in Python
+A set of utilities has been written to allow external codes to interface into the MOF nbrs rendering routines in order to subtract nbrs on-the-fly. These utilities are in python (sorry anyone who does not use python!). The docstrings of the routines contain a guide on how to do this. The routines can be imported via `ngmixer.RenderNGmixNbrs` or for the DES-specific one which has a simpler interface, `ngmixer.DESRenderNGmixNbrs`. Both routines require access to the ngmix flat files, which should be located under DESDATA above. Generally, the `RenderNGmixNbrs` class has a more advanced interface.
+
+One detail when doing this is that you may need to (if using `RenderNGmixNbrs`) extract an appropriate segmap for your object. The code internally uses the following statement to extract the segmap from the MEDS files
+```python
+try:
+    seg = mfile.interpolate_coadd_seg(mindex, cutout_index)
+except:
+    seg = mfile.get_cutout(mindex, cutout_index, type='seg')
+```
+Here `mfile` is the MEDS file opened via `meds.MEDS('path/to/file')`, `mindex` is the index of the object in the MEDS file, `cutout_index` is the index of the desired cutout in the MEDS file. Note that coadd images (i.e., `cutout_index=0`) cannot be nbrs subtracted. I suggest you subtract the nbrs from each epoch and then make a new coadd image around the object. You could even use the MEDS stamps to do this.
+
+If you use the `DESRenderNGmixNbrs` class, you will not need to worry about getting the segmap yourself.
+
+## Using `ngmixer` to Subtract Nbrs for other `ngmixer` Runs
+Finally, you feed MOF outputs from one run of `ngmixer` into another run (i.e., a run for metacal) and have 
+the code subtract the nbrs on-the-fly. Once a MOF run has been installed under DESDATA, this is very straight forward. You simply add the following key to the `run config` file
+
+```yaml
+mof_version: 'y1-018' # run value from the MOF run
+```
+
+This key will tell the code to feed the MOF output file back into ngmix via the `--mof-file` option to the `ngmixit` command. 
