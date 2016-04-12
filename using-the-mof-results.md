@@ -11,6 +11,8 @@ These files contain two important FITS extensions. The first extension, called '
 output model parameters for each object along with a series of flags and other bits of ngmix metadata computed 
 for each object. The second extension, called 'nbrs_data', contains the Jacobian and PSF model parameters for the nbrs for each epoch for each band for each object. This data is needed to actually render the models in the 'model_fits' extension.
 
+Note that coadd images (i.e., `cutout_index=0` in MEDS) cannot have the nbrs subtracted. I suggest you subtract the nbrs from each epoch and then make a new coadd image around the object. You could even use the MEDS stamps to do this.
+
 ## Building New MEDS Files with Nbrs Subtracted
 A script, `ngmixer-meds-mof-nbrs-correct` has been provided to build a clone of a given MEDS file, but with all of the nbr images subtracted from the file. See the help menu of the script for instructions on running it. The new MEDS file is installed to the same path as the old one, but with `-mof-{run}` appended to the name (i.e., `DES0347-5540-r-meds-tb-y1a1-v01c.fits.fz` becomes `DES0347-5540-r-meds-tb-y1a1-v01c-mof-{run}.fits.fz`) where `{run}` is the ngmix run (e.g., `y1-018`)
 
@@ -24,7 +26,7 @@ try:
 except:
     seg = mfile.get_cutout(mindex, cutout_index, type='seg')
 ```
-Here `mfile` is the MEDS file opened via `meds.MEDS('path/to/file')`, `mindex` is the index of the object in the MEDS file, `cutout_index` is the index of the desired cutout in the MEDS file. Note that coadd images (i.e., `cutout_index=0`) cannot be nbrs subtracted. I suggest you subtract the nbrs from each epoch and then make a new coadd image around the object. You could even use the MEDS stamps to do this.
+Here `mfile` is the MEDS file opened via `meds.MEDS('path/to/file')`, `mindex` is the index of the object in the MEDS file, `cutout_index` is the index of the desired cutout in the MEDS file. 
 
 If you use the `DESRenderNGmixNbrs` class, you will not need to worry about getting the segmap yourself.
 
