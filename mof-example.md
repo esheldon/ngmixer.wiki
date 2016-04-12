@@ -351,7 +351,7 @@ completed, you can type `./megamix.sh run` again and the code will only resubmit
 completed. You can change the queue option in the `megamix.sh` script above to `long` to run the 
 really big FoFs. 
 
-As the code completes, you should verify the outputs. Run `./megamix.sh verify` to have to code 
+As the code completes, you should verify the outputs. Run `./megamix.sh verify` to have the code 
 check all of the outputs. This will take a while, so have this script put its output into a file 
 and then grep the file for "error". If you get nothing, things are good. Otherwise, investigate the 
 failures!
