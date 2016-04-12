@@ -285,3 +285,37 @@ checkpoints: [0,5,10,15,20,25,
 ```
 
 The `ngmix config` should be in a file named `ngmix-{run}.yaml` where the `{run}` is the same as in the `run config`. 
+
+### Setup Extra Scripts and Tile List
+Next, you need to make a tile list and it is helpful to setup a few extra scripts. Put the list of tiles in a given MEDS release you want to run in a file called `tiles.txt` in the venv. 
+
+Further, in a file called `extra_cmds.txt`, you need to put commands to source the venv you are using 
+for bash. This looks like
+```bash
+source /path/to/your/venv/bin/activate
+```
+Commands in this file get executed by the job scripts before each chunk is run. 
+
+The following script is hugely helpful in terms launching runs with the `megamixit` script (see below). 
+```bash
+#!/bin/bash
+seed=      # put your seed here
+megamixit \
+    --clobber \
+    --system=slac-array \
+    --queue=medium \
+    --extra-cmds=extra_cmds.txt \
+    --seed=${seed} \
+    --noblind  \
+    ${1} \
+    run-{run}.yaml \
+    tiles.txt
+```
+See the `megamixit` command for what these options do. 
+
+NOTE: NEVER BLIND THE MOF OUTPUTS! THIS WILL MESS UP THE SUBTRACTION OF THE NBRS LATER.
+
+Always specify a unique seed for each MOF run. The seed given above will be used to set seeds for each chunk of the MOF run. Thus every run of the code is exactly reproducible. 
+
+### Running the Code
+As described above, the code is run in two steps. 
