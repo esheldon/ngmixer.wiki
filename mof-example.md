@@ -59,6 +59,229 @@ output_dir: '.'               # put outputs in the cwd (if you use the venv
 bands: ['g','r','i','z']      # which bands to run (always griz!)
 
 # how to assemble results     
-concat_type: 'concat-des'     # specifies how to collate the results and build DES
-                              #  output fields
+concat_type: 'concat-des'     # specifies how to collate the results and build 
+                              #  DES output fields
 ```
+
+The `run config` file is named `run-{run}.yaml`. Put this in the same venv as above.
+
+##### Build the `ngmix config`
+The `ngmix config` controls how `ngmix` itself runs. Much of the options in this file are passed through into `ngmix` itself and subject to change. 
+
+An `ngmix config` looks like
+
+```yaml
+# MOF with cmodel fits
+
+# the following two options specify which classes in ngmixer to 
+#  use to fit the objects and to read the data. these parameters 
+#  correspond directly to classes
+fitter_type: "max-ngmix-boot" # which fitter to use, see 
+                              #  ngmixer/__init__.py
+imageio_type: "meds-des-y1"   # which imageio class to use to 
+                              #  read data, see ngmixer/imageio/__init__.py
+
+# basic fitting options
+fit_me_galaxy: True           # fit the objects using a full likelihood 
+                              #  over all epochs
+fit_coadd_galaxy: False       # just fit the coadd image (BAD! DO NOT USE!)
+
+# some i/o parameters
+read_wcs: True                # read the coadd WCS (needed for the ME MOF)
+read_me_wcs: False            # read the ME WCS (not currently used)
+prop_sat_starpix: True        # propagate any saturated pixels in any band 
+                              #  all bands - need to make the MOF stable
+flag_y1_stellarhalo_masked: True # flag objects in DESDM-marked stellar halos
+                                 #  needed to make MOF stable for DES Y1
+intr_prof_var_fac: 0.0        # always set to zero
+
+# MOF options
+model_nbrs: True              # turn on the MOF routines
+model_nbrs_method: 'subtract' # which way to remove the nbrs (always `subtract`)
+
+# this block controls MOF convergence
+mof:
+    # a FoF is converged if the max difference between the current params and previous 
+    #  iteration measured by the absolute difference, or fractional difference, or 
+    #  difference over the reported error is less than the following fields
+    # the order of parameters is [row,col,g1,g2,T,band0,band1,band2,band3]
+    # the number bands must match the number of bands in the run config
+    # these criterion are computed over all object in the FoF except
+    #  objects in the FoF which have a failed in fit in the current or previous 
+    #  iteration
+    maxabs_conv:  [1.0e-3,1.0e-3,1.0e-6,1.0e-6,1.0e-6,1.0e-6,1.0e-6,1.0e-6,1.0e-6]
+    maxfrac_conv: [1.0e-6,1.0e-6,1.0e-6,1.0e-6,1.0e-6,1.0e-3,1.0e-3,1.0e-3,1.0e-3]
+    maxerr_conv: 0.5 
+    max_itr: 15     # max number of iterations
+    min_itr: 10     # min number of iterations, code will not stop on FoF before this
+    min_useg_itr: 1 # for the first {min_useg_itr{ iterations, the code will use 
+                    #  uberseg weight maps - always make this at least 1, otherwise 
+                    #  code will not covnerge well
+    write_convergence_data: False # for debug work, writes a ton of data, keep off
+    convergence_model: 'cm'       # which model to use for convergence debug
+
+# parameters for ngmix fitting
+# generally, do not adjust these
+max_pars:
+    method: 'lm' 
+    ntry: 2
+
+    use_fracdev_grid: False
+    fracdev_range: [0.0,1.0]
+    TdByTe_range: [0.0,1.0e+12]
+    
+    lm_pars:
+        maxfev: 2000
+        xtol: 5.0e-5
+        ftol: 5.0e-5
+
+# max box size in MEDS to fit, comment out for MOF
+#max_box_size: 48
+
+# which weight map to use, always set to 'mof'
+# see the method `_get_meds_weight` in ngmixer/imageio/medsio.py
+region: 'mof'
+
+# minimum weight value, everything below this value is set to zero
+min_weight: 1.0e-4
+
+# IGNORE THE FLAGGING BLOCK, this needs work, talk to Erin Sheldon
+# flagging
+#replacement_flags: "${DESDATA}/EXTRA/combined-image-flags/sva1_astrom_run1.0.1_stats_flagged_sheldon_psfv3_blacklists.json"
+
+# astrom
+# 2**0 + 2**1 + 2**2 + 2**3 + 2**5 + 2**6 + 2**7 + 2**8 + 2**9
+#  = 1007
+# blacklists
+# 2**(10+0) + 2**(10+1) + 2**(10+2) + 2**(10+3) + 2**(10+4) = (31<<10)
+#  = 31744
+# psf
+# 2**(15+0) + 2**(15+1) + 2**(15+4)
+#  = (19<<15)
+# total
+# 
+# 1007 + (31<<10) + (19<<15)
+#  = 655343
+image_flags2check: 655343
+# END OF FLAGGING BLOCK
+
+# PSF options, DO NOT USE THE PSF RERUN FOR MOF YET
+use_psf_rerun: False
+psf_rerun_version: "v8"
+
+# there are subtle differences in how DESDM and ngmix normalizes the PSF models
+# talk to Eli Rykoff about this
+# basically, PSFex sets the integral of the PSF model such that a PSF flux measured 
+#  with the model matches some reference mag. this is done as part of the PSF fit. in 
+#  DES, the reference mag is a simple aperture mag (6 arcsec I think?). 
+# ngmix uses a normalization of unity by default
+# in order to match the ngmix PSF mags to the DESDM ones, you have to direct the 
+#   code not to normalize the PSF to unity.
+# so the following option does this via
+#  True: normalize the PSF model to unity when doing the PSF mags
+#  False: use the input PSFex normalization for PSF mags
+# thus always keep this option set to False
+normalize_psf: False
+
+# turn on printing pars, nice for debug work
+print_params: True
+
+# how to fit the PSF
+# do not change these
+# three Gaussians below
+psf_pars:
+    model: 'em3'
+    ntry: 20
+    maxiter: 5000
+    tol: 5.0e-6
+
+# recompute the cov matrix of params using a Hessian from numerical derivatives
+# do not change this
+# recomputed cov matrices make the code not covnerge well at all!
+replace_cov: False
+cov_pars:
+    m: 5
+    h: 1.0e-3
+
+# how to compute the SV 'round' pars for object selection
+# do not change this
+round_pars:
+    fitter_type: 'max'
+
+# old block for importance sample shears with lensfit
+# ignore by the code
+# here for keeping records
+isample_pars:
+    nsample: [500,500]
+    ifactor: 1.0
+    df: 2.1
+
+    # assuming 3 bands and asinh parameters
+    min_err: [1.0e-4,1.0e-4,
+              1.0e-3,1.0e-3,
+              1.0e-4,
+              1.0e-4,1.0e-4,1.0e-4]
+    max_err: [1.0,1.0,
+              2.0,2.0,
+              1.0,
+              1.0,1.0,1.0]
+
+    asinh_pars: [4,5,6,7]
+
+
+# use log(T), log(bandXXX) as pars
+# do not use this
+use_logpars: False
+
+# which model to fit
+# always use cm for cmodel
+# do not adjust!
+model_pars:
+    cm:
+        # prior for the shears
+        g:
+            type: "cosmos-sersic"
+
+        # priors for the area T
+        T:
+            type: "TwoSidedErf"
+            pars: [-10.0, 0.03, 1.0e+06, 1.0e+05]
+
+        # priors for the counts
+        counts:
+            type: "TwoSidedErf"
+            pars: [-1.0e+04, 1.0, 1.0e+09, 0.25e+08]
+            repeat: True
+
+        # priors for the center
+        cen:
+            type: "dgauss"
+            width: 0.27
+
+        # priors for fracdev
+        # for now use stuff from great-des
+        # see file below
+        fracdev:
+            file: '/nfs/slac/des/fs1/g/sims/beckermr/DES/y1_ngmix/tb_y1a1_v01c/work003/sfit-noisefree-c01-fracdev.fits'
+
+# for lensfit, whether or not to do the lensfit shear comps
+# ignored right now
+do_shear: False
+
+# checkpoint times in minutes, needed in case we pass a batch system
+#  limit
+# 0 means after the first object
+checkpoints: [0,5,10,15,20,25,
+              30,60,
+              90,120, 
+              150,180,
+              210,240,
+              270,300,
+              330,360,
+              390,420,
+              480,540,
+              600,700,
+              800,900,1000,1200,1400,1600,1800,2000]
+```
+
+The `ngmix config` should be in a file named `ngmix-{run}.yaml` where the `{run}` is the same as in the `run config`. 
