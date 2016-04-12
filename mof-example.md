@@ -14,5 +14,51 @@ This section contains practical advice on running the MOF. The instructions are 
 Find a location that has enough disk space to store the data. You will need ~1 GB per coadd tile. In this location, my recommendation is to make a virtual environment. In it, install both `ngmix` and `ngmixer`. By doing this, you have an exact copy of the main codes used for the run. 
 
 ### Setup the Parameter Files
-A MOF run requires two parameter files plus a list of tiles to be run. 
+A MOF run requires three parameter files, a `nbrs config`, a `run config` and an `ngmix config` plus a list of tiles to be run. There are several ways to setup the code and parameter files. I will take here the convention that the parameters files are copied into the same directory as the virtual environment (venv) made above. (Erin Sheldon prefers to store them globally using environment variables. If you want to go this route, see the [[metacal example]] or ask him directly.)
 
+All parameters files should be committed to a repo. For DES Y1, we are using this repo https://github.com/esheldon/ngmix-y1-config. 
+
+##### Building the `nbrs config`
+The `nbrs config` controls how the FoFs are built from the MEDS files and stamps. A `nbrs config` looks like
+
+```yaml
+#config file for nbrs list
+nbrs_version: '001'         # the version, only 001 was ever made
+
+nbrs_pars:
+    buff_type: 'tot'        # controls how buffer is built, see docstring 
+                            #  of MedsNbrs in ngmixer/nbrsfofs.py
+    buff_frac: 0.25         # fraction by which to increase the buffer
+    maxsize_to_replace: 256 # replace stamps with this size by new_maxsize
+    new_maxsize: 384        # new maxsize for maxsize_to_replace
+    check_seg: True         # any object in the coadd seg is a nbr too
+```
+
+The `nbrs config` file is named `nbrs-{nbrs_version}.yaml`. 
+
+##### Build the `run config`
+The `run config` controls how a given set of config files (specifying what to be done) is run over the data. (Note that the `run config` version below is tied to the `ngmix config` version, since some parameters in the `run config` control data processing steps. This is not ideal, but necessary due to the structure of the processing steps.)
+
+A `run config` looks like
+
+```yaml
+run: 'y1-018'                 # run name for whole ngmix run
+
+# versions
+meds_version: 'tb-y1a1-v01c'  # which MEDS files to use
+nbrs_version: '001'           # which nbrs config to use
+obj_flags_version: '001'      # NOT USED, but leave in place
+
+# how to run the code
+num_fofs_per_chunk: 100       # run tiles in chunks of 100 FoFs per tile
+output_dir: '.'               # put outputs in the cwd (if you use the venv 
+                              #  above, this will put the outputs right in the 
+                              # venv directory
+
+# what to do
+bands: ['g','r','i','z']      # which bands to run (always griz!)
+
+# how to assemble results     
+concat_type: 'concat-des'     # specifies how to collate the results and build DES
+                              #  output fields
+```
