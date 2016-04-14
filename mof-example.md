@@ -7,6 +7,13 @@ The multi-object fitting (MOF) routines in `ngmixer` use an iterative method to 
 
 The convergence criterion are a compromise between practical limits on the runtime of the code and perfect convergence. Motivated largely by experience, the number of iterations in step 2 above is limited to 15, no FoF can converge before 10 iterations, and a FoF is declared converged if the maximum difference between the parameters between two iterations is at most half the reported error bar on the parameter. In practice, many FoFs converge to better than ~0.1 the reported error bar by 10 iterations. FoFs with very high signal-to-noise objects (where the simple models from `ngmix` don't match the data well), or FoFs with bright stars where the PSF models tend to not be correct, tend to converge the worst. Early tests in simulations showed that this scheme worked well enough while not wasting too much CPU time.
 
+## A MOF Example
+As of April 2016, a good place to look for an example of how to run the MOF below is here at SLAC
+```
+/nfs/slac/des/fs1/g/sims/beckermr/DES/y1_ngmix/tb_y1a1_v01c/work017
+```
+In particular, there is a script here that submits jobs at SLAC to make nbrs-corrected MEDS files, `corr_tiles.sh`.
+
 ## Running the MOF
 This section contains practical advice on running the MOF. The instructions are specific to SLAC, but the steps can be generalized. 
 
