@@ -371,5 +371,5 @@ Finally, once this last step is done, you can install the outputs so that other 
 This can be done via `./megamix.sh install-mof`. This command writes the MOF outputs into DESDATA for 
 use later. They are stored at 
 ```
-${DESDATA}/meds/{meds version}/mof-data/{run}/{coadd run}/{coadd tile}-{meds version}-mof-{run}.fits
+${DESDATA}/EXTRA/meds/{meds version}/mof-data/{run}/{coadd run}/{coadd tile}-{meds version}-mof-{run}.fits
 ```
