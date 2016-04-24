@@ -4,7 +4,7 @@ This page contains examples of different ways to use the MOF results.
 In general, you will need to have access to the ngmix flat output files in order to use the MOF results. These should be installed to the following location under `DESDATA`
 
 ```
-${DESDATA}/meds/{meds version}/mof-data/{run}/{coadd run}/{coadd tile}-{meds version}-mof-{run}.fits
+${DESDATA}/EXTRA/meds/{meds version}/mof-data/{run}/{coadd run}/{coadd tile}-{meds version}-mof-{run}.fits
 ```
 
 These files contain two important FITS extensions. The first extension, called 'model_fits', contains the 
