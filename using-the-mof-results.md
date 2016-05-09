@@ -31,6 +31,9 @@ Here `mfile` is the MEDS file opened via `meds.MEDS('path/to/file')`, `mindex` i
 If you use the `DESRenderNGmixNbrs` class, you will not need to worry about getting the segmap yourself.
 
 ## Subtracting Nbrs On-the-fly from the Command Line
+
+Note this is functionality is in flux and will be updated soon
+
 At the cost of extra I/O, one can make nbrs subtracted MEDS files for just a subset of objects using the `ngmixer-meds-mof-nbrs-correct` script. This enables processing scripts like this
 ```bash
 #!/bin/bash
@@ -49,12 +52,3 @@ rm test.fits.fz
 ```
 Here `--object-range` is a zero-indexed, inclusive range of objects to extract from the MEDS file (i.e., objects at index 10, 11, 12, and 13 in the MEDS file for this example). It is important to specify `--output-file` to point to a local temp file, otherwise the extracted MEDS file gets written into DESDATA. (In fact, `ngmixer-meds-mof-nbrs-correct` will complain if you try to do this.)
 
-## Using `ngmixer` to Subtract Nbrs for other `ngmixer` Runs
-Finally, you can feed MOF outputs from one run of `ngmixer` into another run (i.e., a run for metacal) and have 
-the code subtract the nbrs on-the-fly. Once a MOF run has been installed under DESDATA, this is very straight forward. You simply add the following key to the `run config` file
-
-```yaml
-mof_version: 'y1-018' # run value from the MOF run
-```
-
-This key will tell the code to feed the MOF output file back into ngmix via the `--mof-file` option to the `ngmixit` command. 
