@@ -22,3 +22,36 @@ Files appear here
 $MEDS_DIR/Y3A1/DES0224-4206_r2577p01/
 ```
 Note the full tile identifier used in the path is `DES0224-4206_r2577p01` not just `DES2134-0207`.  You can send either as an argument for the `ngmixer-prep-tile` code.
+
+## Configuration Files for Running `ngmixer`
+
+The basic code is called `ngmixer`, and one of the inputs is a configuration file. Example config files are at [ngmix-y3-config](https://github.com/esheldon/ngmix-y3-config).
+
+An example metacalibration file without MOF subtraction is [run-test-001.yaml](https://github.com/esheldon/ngmix-y3-config/blob/master/run-test-001.yaml). This is good for testing because it doesn't require an MOF run, and doesn't require as much setup as MOF.
+
+The config file used for MOF in the recent run by DESDM is [run-y3a1-main-mof-001.yaml](https://github.com/esheldon/ngmix-y3-config/blob/master/run-y3a1-main-mof-001.yaml)
+
+## Running `ngmixer`
+
+You can run the basic code `ngmixer` directly.  This is useful for doing small tests.  The code is slow however, so we usually break a tile into many chunks and run them in parallel in some batch system (see below).
+
+For simplicity, we will do a run of metacalibration without MOF neighbor subtraction.
+```bash
+
+config="run-test-001.yaml"
+start=1000
+stop=1100
+
+psf_map="$MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01-Y3A1-psfmap.txt"
+meds="$MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_r_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_i_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_z_meds-Y3A1.fits.fz"
+seed=24132
+
+outfile="test.fits"
+
+ngmixit                                   \
+    --fof-range=$start,$stop              \
+    --psf-map=$psf_map                    \
+    --seed=$seed                      \
+    $config $outfile $meds
+```
+
