@@ -61,3 +61,62 @@ The arguments here are
 * `$config` The ngmixer configuration file mentioned above
 * `$outfile` The path for the output file
 * `$meds` The MEDS files to process, here we use MEDS files for `r i z`.
+
+## Processing coadd tile(s) in chunks
+
+We use the `megamix-meds` code to set up processing for a tile or set of tiles.  The processing is done in chunks (see `$start and $stop` inputs for `ngmixer` above.
+
+Define the environment variable `NGMIXER_OUTPUT_DIR`.  This is where the output files go, as well as the scripts used to run `ngmixer` and the submission scripts for your batch system.
+
+Make a file that holds the tile list you which to process.  Here we will just process this one tile.  The format is YAML.  Let's call it `test-DES0224-4206.yaml`.
+```yaml
+campaign: "Y3A1"
+
+tile_ids: [
+    "DES0224-4206_r2577p01",
+]
+```
+Now we run the `megamix-meds` script.  It is useful to make a wrapper shell script
+```bash
+#   Possible commands are:
+#        setup - setup jobs
+#        setup-nbrs - setup jobs for neighbors/fof finding
+#        collate - combine job outputs into a single file
+#        verify - verify that all job outputs are present and OK
+#        clean - clean all outputs from a run
+#        archive - run after collate to delete intermediate files and tar logs
+
+if [[ $# -lt 1 ]]; then
+    echo "usage: megamixit.sh cmd"
+    exit 1
+fi
+
+cmd=$1
+
+config="run-test-001.yaml""
+tiles="test-DES0224-4206.yaml"
+
+python -u $(which megamix-meds)    \
+    --system=slac                  \
+    --skip-errors                  \
+    $conf                          \
+    $cmd                           \
+    $tiles
+```
+The same config file is used here, and the tile list we created above.  We are creating batch submission scripts for the LSF system at slac.
+
+As noted, there are a few command types.  For the simple metacal run we only use `setup` and `collate` generally.
+```bash
+# create the scripts to run each chunk of each tile, as
+# well as the LSF submission scripts
+bash megamix.sh setup
+```
+The chunking of the MEDS file is defined in the config file in the "jobs:" section.  We are doing 500 objects per chunk.  The files written are as following
+```
+$NGMIXER_OUTPOUT_DIR/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.sh
+$NGMIXER_OUTPOUT_DIR/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.lsf
+```
+Output files also go there.  After running all the chunks one can collate them
+```bash
+bash megamix.sh collate
+```
