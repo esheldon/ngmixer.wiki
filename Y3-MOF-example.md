@@ -87,7 +87,7 @@ Now we run the `megamix-meds` script.  It is useful to make a wrapper shell scri
 #        archive - run after collate to delete intermediate files and tar logs
 
 if [[ $# -lt 1 ]]; then
-    echo "usage: megamixit.sh cmd"
+    echo "usage: $(basename $0) cmd"
     exit 1
 fi
 
@@ -131,7 +131,7 @@ $NGMIXER_OUTPOUT_DIR/test-001/output/DES0224-4206_r2577p01-test-001.fits
 MOF requires some additional setup.  First the friends-of-friends (FOF) groups must be define.  Lets use the MOF example `run-y3a1-main-mof-001.yaml` for the config.  You should make a new megamix.sh type script that uses this config.  Lets call it `megamix-DES0224-4206-mof.sh`
 ```bash
 if [[ $# -lt 1 ]]; then
-    echo "usage: megamixit.sh cmd"
+    echo "usage: $(basename $0) cmd"
     exit 1
 fi
 
@@ -171,3 +171,10 @@ collate the chunks as normal
 # setup neighbors FOF scripts
 bash megamix-DES0224-4206-mof.sh collate
 ```
+
+## Running metacal with MOF subtraction
+
+We need to specify this in the config file.  An example is [run-y3a1-main-mcal-001.yaml](https://github.com/esheldon/ngmix-y3-config/blob/master/run-y3a1-main-mcal-001.yaml)
+
+We also need to specify to `ngmixer` where the MOF outputs are.  We will use the outputs of the above MOF run
+
