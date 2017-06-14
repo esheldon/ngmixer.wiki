@@ -54,4 +54,10 @@ ngmixit                                   \
     --seed=$seed                      \
     $config $outfile $meds
 ```
-
+The arguments here are
+* `--fof-range` This means process a range of objects.  In this case start with object 1000, and with object 1100 in the list.  For MOF this would mean process FOF groups 1000 to 1100
+* `--psf-map` This tells the code how to find the PSF file for each SE image used in the MEDS file.  It is genereated by `ngmixer-prep-tile`.
+* `--seed` A random seed for the random number generator.  This is required.
+* `$config` The ngmixer configuration file mentioned above
+* `$outfile` The path for the output file
+* `$meds` The MEDS files to process, here we use MEDS files for `r i z`.
