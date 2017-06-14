@@ -76,7 +76,7 @@ tile_ids: [
     "DES0224-4206_r2577p01",
 ]
 ```
-Now we run the `megamix-meds` script.  It is useful to make a wrapper shell script
+Now we run the `megamix-meds` script.  It is useful to make a wrapper shell script.  Lets call it `megamix-DES0224-4206-mcal.sh`
 ```bash
 #   Possible commands are:
 #        setup - setup jobs
@@ -96,7 +96,7 @@ cmd=$1
 config="run-test-001.yaml""
 tiles="test-DES0224-4206.yaml"
 
-python -u $(which megamix-meds)    \
+megamix-meds                       \
     --system=slac                  \
     --skip-errors                  \
     $conf                          \
@@ -109,14 +109,65 @@ As noted, there are a few command types.  For the simple metacal run we only use
 ```bash
 # create the scripts to run each chunk of each tile, as
 # well as the LSF submission scripts
-bash megamix.sh setup
+bash megamix-DES0224-4206-mcal.sh setup
 ```
 The chunking of the MEDS file is defined in the config file in the "jobs:" section.  We are doing 500 objects per chunk.  The files written are as following
 ```
-$NGMIXER_OUTPOUT_DIR/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.sh
-$NGMIXER_OUTPOUT_DIR/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.lsf
+$NGMIXER_OUTPOUT_DIR/test-001/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.sh
+$NGMIXER_OUTPOUT_DIR/test-001/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.lsf
 ```
-Output files also go there.  After running all the chunks one can collate them
+Output files also go there.  After running all the chunks one can collate them into
+a single file
 ```bash
-bash megamix.sh collate
+bash megamix-DES0224-4206-mcal.sh collate
+```
+The collated file appears at
+```bash
+$NGMIXER_OUTPOUT_DIR/test-001/output/DES0224-4206_r2577p01-test-001.fits
+```
+
+## running MOF
+
+MOF requires some additional setup.  First the friends-of-friends (FOF) groups must be define.  Lets use the MOF example `run-y3a1-main-mof-001.yaml` for the config.  You should make a new megamix.sh type script that uses this config.  Lets call it `megamix-DES0224-4206-mof.sh`
+```bash
+if [[ $# -lt 1 ]]; then
+    echo "usage: megamixit.sh cmd"
+    exit 1
+fi
+
+cmd=$1
+
+config="run-test-001.yaml""
+tiles="test-DES0224-4206.yaml"
+
+megamix-meds                       \
+    --system=slac                  \
+    --skip-errors                  \
+    --noblind                      \
+    $conf                          \
+    $cmd                           \
+    $tiles
+```
+Note `--noblind` since we don't blind MOF outputs.
+
+```bash
+# setup neighbors FOF scripts
+bash megamix-DES0224-4206-mof.sh setup-nbrs
+```
+These scripts appear as so
+```bash
+$NGMIXER_OUTPUT_DIR/y3a1-main-mof-001/DES0224-4206_r2577p01/DES0224-4206_r2577p01-y3a1-main-mof-001-nbrslist.sh
+$NGMIXER_OUTPUT_DIR/y3a1-main-mof-001/DES0224-4206_r2577p01/DES0224-4206_r2577p01-y3a1-main-mof-001-nbrslist.lsf
+```
+Run all those scripts (or submit to a batch system). Then create the chunk
+processing scripts.
+```bash
+# setup neighbors FOF scripts
+bash megamix-DES0224-4206-mof.sh setup
+```
+This creates the same sort of scripts we created for the metacal run.  One can then
+collate the chunks as normal
+```bash
+# setup neighbors FOF scripts
+bash megamix-DES0224-4206-mof.sh collate
 ```
