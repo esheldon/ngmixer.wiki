@@ -8,8 +8,7 @@ and we download files as needed.  You need to be on the `y3` branch to run this 
 ## Getting MEDS and PSF files for a Tile
 
 The tile list and example config files are in the [ngmix-y3-config](https://github.com/esheldon/ngmix-y3-config)
-repo:  The tile list is  [y3a1tiles.csv](https://github.com/esheldon/ngmix-y3-config/blob/master/y3a1tiles.csv) and the PSF list is [y3psfs.csv](https://github.com/esheldon/ngmix-y3-config/blob/master/y3psfs.csv).  You need to download these files in order to download the data.
-.  
+repo:  The tile list is  [y3a1tiles.csv](https://github.com/esheldon/ngmix-y3-config/blob/master/y3a1tiles.csv) and the PSF list is [y3psfs.csv](https://github.com/esheldon/ngmix-y3-config/blob/master/y3psfs.csv).  You need to git clone that repo and use those csv files below.  
 
 Define the environment variable `$MEDS_DIR`. This is where the MEDS files and will be copied.
 
