@@ -12,6 +12,15 @@ repo:  The tile list is  [y3a1tiles.csv](https://github.com/esheldon/ngmix-y3-co
 
 Define the environment variable `$MEDS_DIR`. This is where the MEDS files and will be copied.
 
+Make sure you have a ~/.netrc with the following type of entry
+```
+machine desar2.cosmology.illinois.edu login {your_login} password {your_password}
+```
+and make sure it has the right permissions
+```
+chmod 700 ~/.netrc
+```
+
 Now run the `ngmixer-prep-tile` code, which was mostly written by Brian Yanny
 ```
 ngmixer-prep-tile DES2134-0207 y3a1tiles.csv y3psfs.csv
