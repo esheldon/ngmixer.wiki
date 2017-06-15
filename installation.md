@@ -3,6 +3,7 @@ Install the following dependencies
 * ngmix:  https://github.com/esheldon/ngmix
 * scipy if using the max like fitter
 * meds: https://github.com/esheldon/meds
+* psfex: https://github.com/esheldon/psfex
 * galsim if doing metacalibration: machine desar2.cosmology.illinois.edu login esheldon password pwd
 
 Install ngmixer
