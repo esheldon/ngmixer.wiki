@@ -35,7 +35,7 @@ Note the full tile identifier used in the path is `DES0224-4206_r2577p01` not ju
 
 The basic code is called `ngmixer`, and one of the inputs is a configuration file. Example config files are at [ngmix-y3-config](https://github.com/esheldon/ngmix-y3-config).
 
-An example metacalibration file without MOF subtraction is [run-test-001.yaml](https://github.com/esheldon/ngmix-y3-config/blob/master/run-test-001.yaml). This is good for testing because it doesn't require an MOF run, and doesn't require as much setup as MOF.
+An example config file to run just ngmix (no MOF or metacalitration) is [run-test-ngmix-001.yaml](https://github.com/esheldon/ngmix-y3-config/blob/master/run-test-ngmix-001.yaml). This is good for testing because it has the least setup and no need for galsim.
 
 The config file used for MOF in the recent run by DESDM is [run-y3a1-main-mof-001.yaml](https://github.com/esheldon/ngmix-y3-config/blob/master/run-y3a1-main-mof-001.yaml)
 
@@ -43,12 +43,12 @@ The config file used for MOF in the recent run by DESDM is [run-y3a1-main-mof-00
 
 You can run the basic code `ngmixer` directly.  This is useful for doing small tests.  The code is slow however, so we usually break a tile into many chunks and run them in parallel in some batch system (see below).
 
-For simplicity, we will do a run of metacalibration without MOF neighbor subtraction.
+First lets try the simple ngmix run listed above.  This fits the cmodel galaxy model, which is a highly constrained bulge+disc
 ```bash
 
-config="run-test-001.yaml"
-start=1000
-stop=1100
+config="run-test-ngmix-001.yaml"
+start=10000
+stop=10100
 
 psf_map="$MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01-Y3A1-psfmap.txt"
 meds="$MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_r_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_i_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_z_meds-Y3A1.fits.fz"
