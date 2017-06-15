@@ -1,6 +1,7 @@
 Install the following dependencies
 
 * ngmix:  https://github.com/esheldon/ngmix
+* covmatrix: https://github.com/esheldon/covmatrix
 * scipy if using the max like fitter
 * meds: https://github.com/esheldon/meds
 * psfex: https://github.com/esheldon/psfex
