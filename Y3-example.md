@@ -23,13 +23,13 @@ chmod 700 ~/.netrc
 
 Now run the `ngmixer-prep-tile` code, which was mostly written by Brian Yanny
 ```
-ngmixer-prep-tile DES2134-0207 y3a1tiles.csv y3psfs.csv
+ngmixer-prep-tile DES0241-3457 y3a1tiles.csv y3psfs.csv
 ```
 Files appear here
 ```
-$MEDS_DIR/Y3A1/DES0224-4206_r2577p01/
+$MEDS_DIR/Y3A1/DES0241-3457_r2674p01/
 ```
-Note the full tile identifier used in the path is `DES0224-4206_r2577p01` not just `DES2134-0207`.  You can send either as an argument for the `ngmixer-prep-tile` code.
+Note the full tile identifier used in the path is `DES0241-3457_r2674p01` not just `DES0241-3457`.  You can send either as an argument for the `ngmixer-prep-tile` code.
 
 ## Configuration Files for Running `ngmixer`
 
@@ -50,8 +50,8 @@ config="run-test-ngmix-001.yaml"
 start=10000
 stop=10100
 
-psf_map="$MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01-Y3A1-psfmap.txt"
-meds="$MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_r_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_i_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES2134-0207_r2601p01/DES2134-0207_r2601p01_z_meds-Y3A1.fits.fz"
+psf_map="$MEDS_DIR/Y3A1/DES0241-3457_r2674p01/DES0241-3457_r2674p01-Y3A1-psfmap.txt"
+meds="$MEDS_DIR/Y3A1/DES0241-3457_r2674p01/DES0241-3457_r2674p01_r_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES0241-3457_r2674p01/DES0241-3457_r2674p01_i_meds-Y3A1.fits.fz $MEDS_DIR/Y3A1/DES0241-3457_r2674p01/DES0241-3457_r2674p01_z_meds-Y3A1.fits.fz"
 seed=24132
 
 outfile="test.fits"
@@ -81,7 +81,7 @@ Make a file that holds the tile list you which to process.  Here we will just pr
 campaign: "Y3A1"
 
 tile_ids: [
-    "DES0224-4206_r2577p01",
+    "DES0241-3457_r2674p01",
 ]
 ```
 Now we run the `megamix-meds` script.  It is useful to make a wrapper shell script.  Lets call it `megamix-DES0224-4206-mcal.sh`
@@ -121,8 +121,8 @@ bash megamix-DES0224-4206-mcal.sh setup
 ```
 The chunking of the MEDS file is defined in the config file in the "jobs:" section.  We are doing 500 objects per chunk.  The files written are as following
 ```
-$NGMIXER_OUTPOUT_DIR/test-001/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.sh
-$NGMIXER_OUTPOUT_DIR/test-001/DES0224-4206_r2577p01/chunk017500-017999/DES0224-4206_r2577p01-test-001-017500-017999.lsf
+$NGMIXER_OUTPOUT_DIR/test-001/DES0241-3457_r2674p01/chunk017500-017999/DES0241-3457_r2674p01-test-001-017500-017999.sh
+$NGMIXER_OUTPOUT_DIR/test-001/DES0241-3457_r2674p01/chunk017500-017999/DES0241-3457_r2674p01-test-001-017500-017999.lsf
 ```
 Output files also go there.  After running all the chunks one can collate them into
 a single file
@@ -131,7 +131,7 @@ bash megamix-DES0224-4206-mcal.sh collate
 ```
 The collated file appears at
 ```bash
-$NGMIXER_OUTPOUT_DIR/test-001/output/DES0224-4206_r2577p01-test-001.fits
+$NGMIXER_OUTPOUT_DIR/test-001/output/DES0241-3457_r2674p01-test-001.fits
 ```
 
 ## running MOF
@@ -164,8 +164,8 @@ bash megamix-DES0224-4206-mof.sh setup-nbrs
 ```
 These scripts appear as so
 ```bash
-$NGMIXER_OUTPUT_DIR/y3a1-main-mof-001/DES0224-4206_r2577p01/DES0224-4206_r2577p01-y3a1-main-mof-001-nbrslist.sh
-$NGMIXER_OUTPUT_DIR/y3a1-main-mof-001/DES0224-4206_r2577p01/DES0224-4206_r2577p01-y3a1-main-mof-001-nbrslist.lsf
+$NGMIXER_OUTPUT_DIR/y3a1-main-mof-001/DES0241-3457_r2674p01/DES0241-3457_r2674p01-y3a1-main-mof-001-nbrslist.sh
+$NGMIXER_OUTPUT_DIR/y3a1-main-mof-001/DES0241-3457_r2674p01/DES0241-3457_r2674p01-y3a1-main-mof-001-nbrslist.lsf
 ```
 Run all those scripts (or submit to a batch system). Then create the chunk
 processing scripts.
