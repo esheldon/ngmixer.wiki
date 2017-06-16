@@ -107,7 +107,7 @@ tiles="test-DES0224-4206.yaml"
 megamix-meds                       \
     --system=slac                  \
     --skip-errors                  \
-    $conf                          \
+    $config                          \
     $cmd                           \
     $tiles
 ```
