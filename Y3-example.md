@@ -121,8 +121,8 @@ bash megamix-DES0224-4206-mcal.sh setup
 ```
 The chunking of the MEDS file is defined in the config file in the "jobs:" section.  We are doing 500 objects per chunk.  The files written are as following
 ```
-$NGMIXER_OUTPOUT_DIR/test-001/DES0241-3457_r2674p01/chunk017500-017999/DES0241-3457_r2674p01-test-001-017500-017999.sh
-$NGMIXER_OUTPOUT_DIR/test-001/DES0241-3457_r2674p01/chunk017500-017999/DES0241-3457_r2674p01-test-001-017500-017999.lsf
+$NGMIXER_OUTPUT_DIR/test-001/DES0241-3457_r2674p01/chunk017500-017999/DES0241-3457_r2674p01-test-001-017500-017999.sh
+$NGMIXER_OUTPUT_DIR/test-001/DES0241-3457_r2674p01/chunk017500-017999/DES0241-3457_r2674p01-test-001-017500-017999.lsf
 ```
 Output files also go there.  After running all the chunks one can collate them into
 a single file
@@ -145,14 +145,14 @@ fi
 
 cmd=$1
 
-config="run-test-001.yaml""
+config="run-test-001.yaml"
 tiles="test-DES0224-4206.yaml"
 
 megamix-meds                       \
     --system=slac                  \
     --skip-errors                  \
     --noblind                      \
-    $conf                          \
+    $config                          \
     $cmd                           \
     $tiles
 ```
