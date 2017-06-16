@@ -107,6 +107,7 @@ tiles="test-DES0224-4206.yaml"
 megamix-meds                       \
     --system=slac                  \
     --skip-errors                  \
+    --noblind                      \
     $config                          \
     $cmd                           \
     $tiles
@@ -131,12 +132,12 @@ bash megamix-DES0224-4206-mcal.sh collate
 ```
 The collated file appears at
 ```bash
-$NGMIXER_OUTPOUT_DIR/test-001/output/DES0241-3457_r2674p01-test-001.fits
+$NGMIXER_OUTPUT_DIR/test-001/output/DES0241-3457_r2674p01-test-001.fits
 ```
 
 ## running MOF
 
-MOF requires some additional setup.  First the friends-of-friends (FOF) groups must be define.  Lets use the MOF example `run-y3a1-main-mof-001.yaml` for the config.  You should make a new megamix.sh type script that uses this config.  Lets call it `megamix-DES0224-4206-mof.sh`
+MOF requires some additional setup.  First the friends-of-friends (FOF) groups must be defined.  Lets use the MOF example `run-y3a1-main-mof-001.yaml` for the config.  You should make a new megamix.sh type script that uses this config.  Lets call it `megamix-DES0224-4206-mof.sh`
 ```bash
 if [[ $# -lt 1 ]]; then
     echo "usage: $(basename $0) cmd"
