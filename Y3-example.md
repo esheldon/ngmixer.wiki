@@ -146,7 +146,7 @@ fi
 
 cmd=$1
 
-config="run-test-001.yaml"
+config="run-y3a1-main-mof-001.yaml"
 tiles="test-DES0224-4206.yaml"
 
 megamix-meds                       \
