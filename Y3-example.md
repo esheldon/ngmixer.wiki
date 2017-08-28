@@ -138,6 +138,10 @@ The collated file appears at
 $NGMIXER_OUTPUT_DIR/ngmix-cm-001/output/
 ```
 
+You can compare the output file (or a chunk) to an existing output file
+here http://www.cosmo.bnl.gov/Private/gpfs/workarea/desdata/wlpipe/y3v02-cm-001/output/DES0310-2124-y3v02-cm-001.fits
+If you have only one of the chunks, you can match by the `id` column
+
 ## running MOF
 
 MOF requires some additional setup.  First the friends-of-friends (FOF) groups
