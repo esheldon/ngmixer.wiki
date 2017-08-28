@@ -39,7 +39,7 @@ ngmixer-prep-tile --bands=riz y3v02 DES0310-2124
 
 ## Configuration Files for Running `ngmixer`
 
-The basic code is called `ngmixer`, and one of the inputs is a configuration
+The basic code is called `ngmixit`, and one of the inputs is a configuration
 file. Example config files are at
 [ngmix-y3-config](https://github.com/esheldon/ngmix-y3-config).
 You have already cloned this repo at this point.
@@ -53,7 +53,7 @@ An example MOF file
 
 ## Processing coadd tile(s) in chunks
 
-The code to process the MEDS files is called `ngmixer` but you don't need to
+The code to process the MEDS files is called `ngmixit` but you don't need to
 know how to run it directly.  We use the `megamix-meds` code to set up
 processing for a tile or set of tiles, including writing out
 shell scripts to run the `ngmixit` code.  The processing is done in chunks.
