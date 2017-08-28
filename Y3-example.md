@@ -11,6 +11,8 @@ git clone that repo.  Let's assume for what follows that
 you clone it to ~/git/ngmix-y3-config
 
 Define the environment variable `$MEDS_DIR`. This is where the MEDS files and will be copied.
+Also, define the `$TMPDIR` variable to point to a directory for temporary files.
+This would preferably be a local disk.
 
 Make sure you have a ~/.netrc with the following type of entry
 ```
