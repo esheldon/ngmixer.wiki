@@ -37,7 +37,7 @@ riz you can use
 ngmixer-prep-tile --bands=riz y3v02 DES0310-2124
 ```
 
-## Configuration Files for Running `ngmixer`
+## Configuration Files for Running `ngmixit`
 
 The basic code is called `ngmixit`, and one of the inputs is a configuration
 file. Example config files are at
