@@ -4,6 +4,7 @@ Install the following dependencies
 * covmatrix: https://github.com/esheldon/covmatrix
 * scipy if using the max like fitter
 * meds: https://github.com/esheldon/meds
+* desmeds: https://github.com/esheldon/desmeds
 * fitsio: pip install fitsio
 * psfex: https://github.com/esheldon/psfex
 * galsim if doing metacalibration
